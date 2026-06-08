@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPK — Guilherme Gê convida Marcos Suzano</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 30px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.8) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            text-transform: none;
+        }
+
+        .hero-title-line2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            font-style: italic;
+            color: #c9a96e;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 20px;
+            font-weight: 300;
+            color: #aaa;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .hero-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            font-weight: 400;
+            color: #bbb;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta-item {
+            text-align: center;
+        }
+
+        .hero-meta-label {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .hero-meta-value {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 80px 0;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .section-header {
+            font-size: 10px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .gold {
+            color: #c9a96e;
+        }
+
+        /* CONCEPT */
+        .concept-text {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .concept-highlight {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: #c9a96e;
+            border-left: 3px solid #c9a96e;
+            padding-left: 25px;
+            margin: 30px 0;
+            line-height: 1.8;
+        }
+
+        .formation {
+            background: #111;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .formation-title {
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #c9a96e;
+            margin-bottom: 20px;
+        }
+
+        .formation-item {
+            font-size: 14px;
+            color: #ddd;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .formation-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #c9a96e;
+        }
+
+        /* VIDEO SECTION */
+        .video-container {
+            background: #111;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .video-label {
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: #c9a96e;
+            margin-bottom: 25px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            margin-bottom: 20px;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #1a1a1a;
+        }
+
+        .video-play-icon {
+            width: 80px;
+            height: 80px;
+            border: 3px solid #c9a96e;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .video-play-icon:hover {
+            background: #c9a96e;
+            cursor: pointer;
+        }
+
+        .video-play-icon::after {
+            content: '▶';
+            font-size: 28px;
+            color: #c9a96e;
+            margin-left: 5px;
+        }
+
+        .video-play-icon:hover::after {
+            color: #0a0a0a;
+        }
+
+        .video-caption {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #c9a96e;
+            text-decoration: none;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #c9a96e;
+            padding-bottom: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .video-link:hover {
+            color: #f5f5f5;
+            border-bottom-color: #f5f5f5;
+        }
+
+        /* PHOTO GALLERY - CENTERED */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: #111;
+            width: 380px;
+            height: 380px;
+            border-radius: 4px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        /* BOTH PHOTOS - zoom out to show full head */
+        .gallery-item.ge-photo img {
+            object-position: center 30%;
+            transform: scale(0.85);
+        }
+
+        .gallery-item.suzano-photo img {
+            object-position: center center;
+            transform: scale(0.85);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(0.95);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        /* ARTISTS */
+        .artist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .artist-card {
+            background: #111;
+            padding: 40px;
+        }
+
+        .artist-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .artist-role {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c9a96e;
+            margin-bottom: 20px;
+        }
+
+        .artist-bio {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #aaa;
+        }
+
+        /* QUOTE */
+        .big-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 400;
+            font-style: italic;
+            text-align: center;
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* INVESTMENT */
+        .investment-box {
+            background: #111;
+            padding: 40px;
+        }
+
+        .investment-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .investment-row:last-child {
+            border-bottom: none;
+        }
+
+        .investment-label {
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .investment-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #f5f5f5;
+        }
+
+        .investment-total {
+            background: #1a1a1a;
+            padding: 25px 30px;
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .investment-total-label {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .investment-total-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #c9a96e;
+        }
+
+        /* WORKSHOPS */
+        .workshop-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .workshop-card {
+            background: #111;
+            padding: 30px;
+            border-left: 3px solid #c9a96e;
+        }
+
+        .workshop-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .workshop-artist {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c9a96e;
+            margin-bottom: 15px;
+        }
+
+        .workshop-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #999;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+            padding: 100px 30px;
+        }
+
+        .contact-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .contact-subtitle {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 50px;
+        }
+
+        .contact-details {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+        }
+
+        .contact-item-label {
+            font-size: 9px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .contact-item-value {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-text {
+            font-size: 10px;
+            color: #444;
+            letter-spacing: 2px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 42px;
+            }
+            .hero-title-line2 {
+                font-size: 32px;
+            }
+            .artist-grid,
+            .workshop-list {
+                grid-template-columns: 1fr;
+            }
+            .gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+            .gallery-item {
+                width: 100%;
+                max-width: 380px;
+            }
+            .investment-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+
+        @media print {
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-label">Projeto de Apresentação Artística</div>
+        <h1 class="hero-title">Guilherme Gê</h1>
+        <div class="hero-title-line2">convida Marcos Suzano</div>
+        <div class="hero-subtitle">"Canções Para Um Novo Mundo"</div>
+        <p class="hero-quote">"Canções autorais e clássicos da MPB em releituras que unem piano, voz, percussão e a energia do rock brasileiro."</p>
+        <div class="hero-meta">
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Local</div>
+                <div class="hero-meta-value">IMBA — Bagé, RS</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Evento</div>
+                <div class="hero-meta-value">A definir com produtora</div>
+            </div>
+            <div class="hero-meta-item">
+                <div class="hero-meta-label">Data</div>
+                <div class="hero-meta-value">A definir</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- VÍDEO -->
+<section class="section" style="padding-bottom: 40px;">
+    <div class="container">
+        <div class="section-header">Vídeo</div>
+        <h2 class="section-title">Assista ao <span class="gold">Show</span></h2>
+
+        <div class="video-container">
+            <div class="video-label">Um pouco da apresentação — Virada Cultural</div>
+            <div class="video-wrapper">
+                <div class="video-placeholder">
+                    <div class="video-play-icon"></div>
+                    <div class="video-caption">Clique para assistir no Dropbox</div>
+                </div>
+            </div>
+            <a href="https://www.dropbox.com/scl/fi/pbmxizs359f5fp4bj6bdl/COMP-SHOW-VIRADA-OK-1.MP4?rlkey=i26n1gikqtd8u1w8h5qhe2nx7&st=gpq5nnqy&dl=0" class="video-link" target="_blank">▶ ASSISTIR VÍDEO NO DROPBOX</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOTOS -->
+<section class="section" style="padding-top: 40px;">
+    <div class="container">
+        <div class="section-header">Fotos</div>
+        <h2 class="section-title">Imagens do <span class="gold">Projeto</span></h2>
+
+        <div class="gallery">
+            <div class="gallery-item ge-photo">
+                <img src="https://www.dropbox.com/scl/fi/4cq296sgv5ub2nujizolu/G-Spotify-ok.jpeg?rlkey=e91k0a5p2azbzbafkyle1nors&st=9nixivqq&raw=1" alt="Guilherme Gê" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;justify-content:center;align-items:center;height:100%;color:#666;font-size:12px;\'>Guilherme Gê</div>'">
+                <div class="gallery-caption">Guilherme Gê</div>
+            </div>
+            <div class="gallery-item suzano-photo">
+                <img src="https://www.dropbox.com/scl/fi/nicmhmmfc0ed96ng42zwi/WhatsApp-Image-2026-03-10-at-12.00.57.jpeg?rlkey=2mlpv7qbzx1s44rxz9ca83dmj&st=8f2lheni&raw=1" alt="Marcos Suzano" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'display:flex;justify-content:center;align-items:center;height:100%;color:#666;font-size:12px;\'>Marcos Suzano</div>'">
+                <div class="gallery-caption">Marcos Suzano</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONCEITO -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">Conceito</div>
+        <h2 class="section-title">Piano, Voz e <span class="gold">Percussão</span></h2>
+
+        <p class="concept-text">
+            Após a apresentação na Virada Cultural de São Paulo, Guilherme Gê leva aos palcos uma nova leitura de <strong>Canções Para Um Novo Mundo</strong>, álbum lançado em parceria com Ney Matogrosso.
+        </p>
+
+        <p class="concept-text">
+            Neste espetáculo, as canções ganham novos contornos em uma formação intimista de piano, voz e percussão. Ao lado do renomado percussionista Marcos Suzano, Guilherme revisita músicas do álbum e apresenta releituras de grandes clássicos da MPB, conduzidas por uma interpretação pessoal que aproxima a canção brasileira da força expressiva do rock.
+        </p>
+
+        <p class="concept-text">
+            Com arranjos que valorizam a essência das composições, o diálogo entre os músicos e a liberdade da improvisação, o show revela diferentes camadas de um repertório marcado pela emoção, pela poesia e pela intensidade musical.
+        </p>
+
+        <div class="concept-highlight">
+            Mais do que uma apresentação de piano e voz, Canções Para Um Novo Mundo é um encontro entre a tradição da canção brasileira e uma abordagem contemporânea, em que delicadeza e potência caminham lado a lado.
+        </div>
+
+        <div class="formation">
+            <div class="formation-title">Formação</div>
+            <div class="formation-item">Guilherme Gê — piano e voz</div>
+            <div class="formation-item">Marcos Suzano — percussão e pandeiro</div>
+            <div class="formation-item">Part. músico de Bagé — baixo e guitarra</div>
+        </div>
+    </div>
+</section>
+
+<!-- ARTISTAS -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">Os Artistas</div>
+        <h2 class="section-title">Dois mestres,<br>um <span class="gold">palco</span></h2>
+
+        <div class="artist-grid">
+            <div class="artist-card">
+                <div class="artist-name">Guilherme Gê</div>
+                <div class="artist-role">Piano, Voz & Efeitos</div>
+                <p class="artist-bio">
+                    Gê é carioca, cantor, produtor, multiinstrumentista e compositor. Lançou o álbum <strong>Canções Para Um Novo Mundo</strong> em parceria com Ney Matogrosso e participações especiais de Frejat, Ana Cañas e Will Calhoun, além de Guto Goffi e Fernando Magalhães (Barão Vermelho), Claudio Infante, João Viana e Marcos Suzano. Das 9 faixas escritas por Gê, algumas são em parceria com Paulo Sérgio Valle, Sérgio Britto (Titãs), Mauro Santa Cecilia e Déa Moura.
+                </p>
+                <p class="artist-bio" style="margin-top: 15px;">
+                    Sócio fundador da "Rio Bronx", ao lado de Will Calhoun (Living Colour), Marcos Suzano e Marcelinho Dalua. A Rio Bronx vai tocar no <strong>Rock in Rio</strong> no dia 11 de setembro. No momento em estúdio preparando o primeiro álbum, com participação especial do renomado guitarrista americano <strong>Mike Stern</strong>.
+                </p>
+            </div>
+
+            <div class="artist-card">
+                <div class="artist-name">Marcos Suzano</div>
+                <div class="artist-role">Pandeiro, Wave Drum & Percussão</div>
+                <p class="artist-bio">
+                    Um dos mais respeitados pandeiristas do mundo e referência absoluta da percussão brasileira. Construiu sua carreira ao lado de Gilberto Gil, Sting, Ney Matogrosso, Andy Summers, Paulo Moura e Zizi Possi. Sua linguagem única no pandeiro transformou o instrumento em uma voz solista capaz de dialogar com qualquer formação instrumental.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUOTE -->
+<section class="section" style="background: #111;">
+    <div class="container">
+        <p class="big-quote">"Canções autorais e clássicos da MPB em releituras que unem piano, voz, percussão e a energia do rock brasileiro."</p>
+    </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">Investimento</div>
+        <h2 class="section-title">Proposta <span class="gold">Comercial</span></h2>
+
+        <div class="investment-box">
+            <div class="investment-row">
+                <div class="investment-label">Cachê Artístico — Show com Guilherme Gê, Marcos Suzano e músico de Bagé</div>
+                <div class="investment-value">R$ 11.960,00</div>
+            </div>
+            <div class="investment-row">
+                <div class="investment-label">Transporte Aéreo — 3 passagens RJ-POA-RJ (artistas e produtora)</div>
+                <div class="investment-value">A definir</div>
+            </div>
+            <div class="investment-row">
+                <div class="investment-label">Transporte Terrestre — POA-Bagé-POA</div>
+                <div class="investment-value">A definir</div>
+            </div>
+            <div class="investment-row">
+                <div class="investment-label">Hospedagem — 1 pessoa (Marcos Suzano)</div>
+                <div class="investment-value">A definir</div>
+            </div>
+
+            <div class="investment-total">
+                <div class="investment-total-label">Total — Sem transporte, sem hospedagem</div>
+                <div class="investment-total-value">R$ 11.960,00</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WORKSHOPS -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">Workshops</div>
+        <h2 class="section-title">Possibilidade de <span class="gold">Workshops</span></h2>
+
+        <div class="workshop-list">
+            <div class="workshop-card">
+                <div class="workshop-title">Workshop de Percussão e Pandeiro</div>
+                <div class="workshop-artist">Marcos Suzano</div>
+                <p class="workshop-desc">
+                    Uma imersão na técnica e na linguagem do pandeiro, explorando os ritmos brasileiros, a improvisação e a integração do instrumento em diferentes contextos musicais.
+                </p>
+            </div>
+
+            <div class="workshop-card">
+                <div class="workshop-title">Workshop de Produção Musical, Arranjo e Teclados</div>
+                <div class="workshop-artist">Guilherme Gê</div>
+                <p class="workshop-desc">
+                    Uma jornada prática pela produção musical contemporânea, abordando arranjo, uso de sintetizadores, loops, efeitos e a criação de texturas sonoras.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+    <div class="container">
+        <h2 class="contact-title">Vamos Fazer<br>Acontecer</h2>
+        <p class="contact-subtitle">Guilherme Gê convida Marcos Suzano — "Canções Para Um Novo Mundo"</p>
+
+        <div class="contact-details">
+            <div class="contact-item">
+                <div class="contact-item-label">Local</div>
+                <div class="contact-item-value">IMBA — Bagé, RS</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-label">Evento</div>
+                <div class="contact-item-value">A definir com produtora</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-item-label">Data</div>
+                <div class="contact-item-value">A definir</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-text">
+        EPK — Guilherme Gê convida Marcos Suzano | Documento Confidencial — Junho 2026
+    </div>
+</footer>
+
+</body>
+</html>
